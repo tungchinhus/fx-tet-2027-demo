@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FX Tết 2027 — Live Interactive Web Effects Demo</title>
+  <meta name="description" content="Trải nghiệm trực tiếp hiệu ứng web Tết Nguyên Đán 2027 (Pháo hoa, Hoa mai/đào rơi, Lì xì) siêu nhẹ 0-dependency cho website & landing page." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #5b0a0a 0%, #1c0507 65%, #0e0204 100%);
+      color: #fff7e6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+      pointer-events: none;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(24, 6, 8, 0.72);
+      border: 1px solid rgba(255, 204, 102, 0.35);
+      border-radius: 18px;
+      padding: 32px 28px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 204, 102, 0.16);
+      border: 1px solid rgba(255, 204, 102, 0.45);
+      color: #ffd573;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      color: #ffe299;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: #f3d7b3;
+      max-width: 620px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .toggle-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 213, 115, 0.45);
+      background: rgba(255, 213, 115, 0.1);
+      color: #ffe9b3;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .toggle-btn.active, .toggle-btn:hover {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c0507;
+      border-color: #fde68a;
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .cta-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 213, 115, 0.22);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: left;
+    }
+    .cta-card.featured {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+    }
+    .cta-card h3 { color: #ffe299; font-size: 17px; margin-bottom: 6px; }
+    .cta-card p { color: #e7c9a9; font-size: 13.5px; line-height: 1.5; margin-bottom: 14px; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1c0507;
+    }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff7e6;
+      border: 1px solid rgba(255, 213, 115, 0.35);
+    }
+    .hint { margin-top: 18px; font-size: 13px; color: #d6b28e; }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <main class="container">
+    <section class="panel">
+      <div class="badge">LIVE DEMO • ZERO-DEPENDENCY HTML5 CANVAS • 60 FPS</div>
+      <h1>FX Tết 2027 — Hiệu Ứng Web Đón Xuân</h1>
+      <p class="subtitle">
+        Chạm vào bất kỳ đâu trên nền để bắn pháo hoa! Gắn 1 dòng script vào Landing Page, Shop bán hàng, WordPress hay React/Next.js trong 30 giây.
+      </p>
+
+      <div class="controls">
+        <button class="toggle-btn active" id="btn-fireworks">🎆 Pháo Hoa (Click màn hình)</button>
+        <button class="toggle-btn active" id="btn-blossoms">🌸 Hoa Mai / Hoa Đào Rơi</button>
+        <button class="toggle-btn active" id="btn-envelopes">🧧 Lì Xì Bay</button>
+      </div>
+
+      <div class="cta-grid">
+        <div class="cta-card featured">
+          <h3>FX Tết 2027 Pro — $9</h3>
+          <p>Trọn bộ <strong>9 hiệu ứng Tết cao cấp</strong> (Pháo hoa, Hoa mai/đào, Lì xì, Đèn lồng, Đếm ngược Giao Thừa...), nhẹ &amp; dùng thương mại không giới hạn.</p>
+          <a class="btn" href="https://tungchinhus.gumroad.com/l/fx-tet-pro" target="_blank" rel="noopener">Mua bản Pro ($9) →</a>
+        </div>
+        <div class="cta-card">
+          <h3>FX Tết 2027 Free — $0+</h3>
+          <p>Tải miễn phí bản trải nghiệm cơ bản để test tích hợp trực tiếp trên website của bạn trước khi nâng cấp.</p>
+          <a class="btn secondary" href="https://tungchinhus.gumroad.com/l/fx-tet-free" target="_blank" rel="noopener">Tải bản Free ($0)</a>
+        </div>
+        <div class="cta-card">
+          <h3>FX Kit Pro — $12</h3>
+          <p>12 hiệu ứng web đa mùa (tuyết rơi, confetti, hạt phát sáng, mưa sao băng...) dùng quanh năm cho mọi dự án.</p>
+          <a class="btn secondary" href="https://tungchinhus.gumroad.com/l/fx-kit-pro" target="_blank" rel="noopener">Xem FX Kit Pro ($12)</a>
+        </div>
+      </div>
+
+      <p class="hint">Mẹo: Click vào khoảng trống ngoài khung để bắn thêm pháo hoa tùy ý.</p>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener("resize", () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const state = { fireworks: true, blossoms: true, envelopes: true };
+    for (const key of Object.keys(state)) {
+      const btn = document.getElementById("btn-" + key);
+      btn.addEventListener("click", () => {
+        state[key] = !state[key];
+        btn.classList.toggle("active", state[key]);
+      });
+    }
+
+    const particles = [];
+    const blossoms = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 4 + Math.random() * 5,
+      vx: -0.6 + Math.random() * 1.2,
+      vy: 0.7 + Math.random() * 1.2,
+      rot: Math.random() * Math.PI * 2,
+      vr: -0.03 + Math.random() * 0.06,
+      color: Math.random() > 0.45 ? "#ffd54f" : "#ff8fab"
+    }));
+    const envelopes = Array.from({ length: 10 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vy: 0.5 + Math.random() * 0.8,
+      sway: Math.random() * Math.PI * 2
+    }));
+
+    function spawnFirework(x, y) {
+      const colors = ["#ffd54f", "#ff5252", "#ff8fab", "#69f0ae", "#40c4ff"];
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 42; i++) {
+        const ang = (Math.PI * 2 * i) / 42 + Math.random() * 0.12;
+        const spd = 1.8 + Math.random() * 3.8;
+        particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color: c });
+      }
+    }
+
+    canvas.addEventListener("click", (e) => {
+      if (state.fireworks) spawnFirework(e.clientX, e.clientY);
+    });
+
+    setInterval(() => {
+      if (state.fireworks) spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.4));
+    }, 1500);
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      if (state.blossoms) {
+        for (const b of blossoms) {
+          b.x += b.vx + Math.sin(b.y * 0.01) * 0.4;
+          b.y += b.vy;
+          b.rot += b.vr;
+          if (b.y > H + 12) { b.y = -12; b.x = Math.random() * W; }
+          if (b.x < -12) b.x = W + 12;
+          if (b.x > W + 12) b.x = -12;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, b.r, b.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      if (state.envelopes) {
+        for (const e of envelopes) {
+          e.y += e.vy;
+          e.sway += 0.02;
+          const x = e.x + Math.sin(e.sway) * 18;
+          if (e.y > H + 30) { e.y = -30; e.x = Math.random() * W; }
+          ctx.save();
+          ctx.translate(x, e.y);
+          ctx.fillStyle = "#dc2626";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(-10, -14, 20, 28);
+          ctx.strokeRect(-10, -14, 20, 28);
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(0, -2, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.life -= 0.018;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+    spawnFirework(W * 0.5, H * 0.25);
+    draw();
+  </script>
+</body>
+</html>
